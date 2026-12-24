@@ -1,0 +1,17 @@
+{
+	"name": "christmas-pepe",
+	"module": "src/index.ts",
+	"type": "module",
+	"private": true,
+	"devDependencies": {
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"@slack/bolt": "^5.2.1",
+		"@vercel/slack-bolt": "^2.0.1",
+		"dotenv": "^18.0.10"
+	}
+}

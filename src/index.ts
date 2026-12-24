@@ -13,7 +13,7 @@ const app = new App({
 	deferInitialization: true,
 });
 
-app.command("/add-to-christmas-tree", async ({ command, ack, respond }) => {
+app.command("/add-to-christmas-tree", async ({ command, ack, say }) => {
 	await ack();
 	const text = command.text;
 	const x = text.split(" ")[0];
@@ -35,12 +35,12 @@ app.command("/add-to-christmas-tree", async ({ command, ack, respond }) => {
 	);
 
 	if (response.ok)
-		await respond(
-			`Added your message! X: ${x} Y: ${y} Message: ${message}`,
+		await say(
+			`<@${command.user_id}> - Added your message! Check it out at https://decorate-xvcfs-christmas-tree.vercel.app/!`,
 		);
 	else
-		await respond(
-			`Couldn't add your message! X: ${x} Y: ${y} Message: ${message} Response: ${response.status} - ${response.statusText}`,
+		await say(
+			`<@${command.user_id}> - Couldn't add your message! X: ${x} Y: ${y} Message: ${message} Response: ${response.status} - ${response.statusText}`,
 		);
 });
 

@@ -20,7 +20,28 @@ app.command("/add-to-christmas-tree", async ({ command, ack, respond }) => {
 	const y = text.split(" ")[1];
 	const message = text.split(" ").slice(2).join(" ");
 
-	await respond(`Under Construction! X: ${x} Y: ${y} Message: ${message}`);
+	const response = await fetch(
+		"https://decorate-xvcfs-christmas-tree.vercel.app/api/v1/gifts/submit",
+		{
+			method: "POST",
+			body: JSON.stringify({
+				name: command.user_name,
+				message,
+				picture: `gift${Math.floor(Math.random() * 3) + 1}.png`,
+				x,
+				y,
+			}),
+		},
+	);
+
+	if (response.ok)
+		await respond(
+			`Added your message! X: ${x} Y: ${y} Message: ${message}`,
+		);
+	else
+		await respond(
+			`Couldn't add your message! X: ${x} Y: ${y} Message: ${message} Response: ${response.status} - ${response.statusText}`,
+		);
 });
 
 export default { fetch: receiver.fetch };

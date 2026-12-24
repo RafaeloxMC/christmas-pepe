@@ -16,10 +16,17 @@ const app = new App({
 app.command("/add-to-christmas-tree", async ({ command, ack, say }) => {
 	await ack();
 	const text = command.text;
-	const x = text.split(" ")[0];
-	const y = text.split(" ")[1];
-	const message = text.split(" ").slice(2).join(" ");
+	const [rawX, rawY, ...words] = command.text.trim().split(/\s+/);
+	const x = Number(rawX);
+	const y = Number(rawY);
+	const message = words.join(" ");
 
+	if (!Number.isFinite(x) || !Number.isFinite(y) || !message) {
+		await say(
+			`<@${command.user_id}> - Usage: /add-to-christmas-tree <x> <y> <message>`,
+		);
+		return;
+	}
 	const response = await fetch(
 		"https://decorate-xvcfs-christmas-tree.vercel.app/api/v1/gifts/submit",
 		{
